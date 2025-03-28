@@ -5,14 +5,6 @@ import React from 'react';
 //Scripts
 import TracePoints from './assets/scripts/stations';
 import linePoints from './assets/datasets/line_points.json';
-var stations = []
-    for (let i = 0; i < 350; i++) {
-        stations.push({
-            name: Math.random().toString(36).substring(2, 8), // Random string of 6 characters
-            x: Math.random(), // Random float between 0 and 1
-            y: Math.random()  // Random float between 0 and 1
-        });
-    }
 
 function App() {
 

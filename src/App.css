@@ -63,9 +63,18 @@ header{
 }
 
 #map {
-  width: 80%;
+  width: 100%;
+  display: flex;
   border-radius: 45px ;
   background-color: #F1F2FB;
+}
+#map-container{
+  width: 80%;
+  display: flex;
+  justify-items: center;
+  border-radius: 45px ;
+  background-color: #F1F2FB;
+  padding: 30px;
 }
 
 #inputs-body {

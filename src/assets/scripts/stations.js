@@ -21,7 +21,7 @@ function TracePoints({stations}) {
     }
 
     // Event listener to handle window resize
-    const handleWindowResize = () => {
+    const handleWindowResize = () =>{
       const map = document.getElementById('map');
       if (map) {
         setMapHeight(map.offsetHeight); // Update map height
@@ -90,12 +90,12 @@ function TracePoints({stations}) {
       });
     }
   }, [stationsCoordinates]); // Re-run when station coordinates change
-
-  console.log(stations); // Log the stations for debugging
   
   return (
-    <div id="map">
-      {/* Map container */}
+    <div id="map-container"> 
+      <div id="map">
+
+      </div>
     </div>
   );
 }
@@ -113,7 +113,7 @@ function InfoBubble({text}){
   infoBubble.style.fontSize = '17px';
   infoBubble.style.transform = 'translate(0%, -110%)'; // Position above the dot
   infoBubble.style.transformOrigin = '0% 100%'; // Set the lower left corner as the center of rotation
-  infoBubble.style.transform += ' rotate(-45deg)'; // Add rotation to the transform property
+  infoBubble.style.transform += ' rotate(-37deg)'; // Add rotation to the transform property
   infoBubble.style.zIndex = '1000'; // Ensure it appears above other elements
   infoBubble.style.whiteSpace = 'nowrap'; // Prevent line breaks
   return infoBubble
