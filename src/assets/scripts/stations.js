@@ -69,6 +69,21 @@ function TracePoints({stations}) {
         dot.style.left = `${station.x + mapRect.left}px`;
         dot.style.top = `${station.y + mapRect.top}px`;
 
+        // Create an info bubble for the station
+        const infoBubble = InfoBubble({text: station.name});
+
+        dot.appendChild(infoBubble); // Append the info bubble to the dot
+
+        // Show the info bubble on hover
+        dot.addEventListener('mouseenter', () => {
+          infoBubble.style.visibility = 'visible';
+        });
+
+        // Hide the info bubble when not hovering
+        dot.addEventListener('mouseleave', () => {
+          infoBubble.style.visibility = 'hidden';
+        });
+
         map.appendChild(dot); // Append the dot to the map
       });
     }
@@ -83,13 +98,22 @@ function TracePoints({stations}) {
   );
 }
 
-// Component to render a single station icon (not used in TracePoints)
-function Station(){
-  return (
-    <div>
-      <img src={station_icon} alt="station" />
-    </div>
-  );
+function InfoBubble({text}){
+  const infoBubble = document.createElement('div');
+  infoBubble.classList.add('info-bubble'); // Add a class for styling
+  infoBubble.textContent = text; // Set the station name as the content
+  infoBubble.style.position = 'absolute';
+  infoBubble.style.visibility = 'hidden'; // Initially hidden
+  infoBubble.style.backgroundColor = '#3507FF';
+  infoBubble.style.color = '#FFFFFF';
+  infoBubble.style.fontWeight = 'bold';
+  infoBubble.style.padding = '5px 10px 5px 10px'
+  infoBubble.style.fontSize = '17px';
+  infoBubble.style.transform = 'translate(0%, -110%)'; // Position above the dot
+  infoBubble.style.transformOrigin = '0% 100%'; // Set the lower left corner as the center of rotation
+  infoBubble.style.transform += ' rotate(-45deg)'; // Add rotation to the transform property
+  infoBubble.style.zIndex = '1000'; // Ensure it appears above other elements
+  return infoBubble
 }
 
 export default TracePoints; // Export the TracePoints component
