@@ -4,7 +4,7 @@ import arrow from './assets/icons/arrow.svg';
 import React from 'react';
 //Scripts
 import TracePoints from './assets/scripts/stations';
-
+import linePoints from './assets/datasets/line_points.json';
 var stations = []
     for (let i = 0; i < 350; i++) {
         stations.push({
@@ -23,7 +23,7 @@ function App() {
       </header>
       <div id='body'>
         <div id="map-body">
-          <TracePoints stations={stations}/>
+          <TracePoints stations={linePoints}/>
         </div>
 
         <div id="inputs-body">

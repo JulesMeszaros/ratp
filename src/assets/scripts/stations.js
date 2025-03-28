@@ -2,6 +2,8 @@ import React from "react";
 import ReactDOM from "react-dom";
 import station_icon from '../icons/station.svg';
 
+
+
 // Component to render trace points (stations) on a map
 function TracePoints({stations}) {
 
@@ -34,8 +36,8 @@ function TracePoints({stations}) {
   React.useEffect(() => {
     const normalizedStations = stations.map(station => ({
       ...station,
-      x: station.x * (mapWidth - 10), // Scale x-coordinate
-      y: station.y * (mapHeight - 10) // Scale y-coordinate
+      x: (station.Xt) * (mapWidth - 10), // Invert and scale x-coordinate
+      y: (1 - station.Yt) * (mapHeight - 10) // Invert and scale y-coordinate
     }));
     setStationsCoordinates(normalizedStations); // Update state with normalized coordinates
   }, [mapWidth, mapHeight]); // Re-run when map dimensions change
@@ -70,7 +72,7 @@ function TracePoints({stations}) {
         dot.style.top = `${station.y + mapRect.top}px`;
 
         // Create an info bubble for the station
-        const infoBubble = InfoBubble({text: station.name});
+        const infoBubble = InfoBubble({text: station.nom_iv});
 
         dot.appendChild(infoBubble); // Append the info bubble to the dot
 
@@ -113,6 +115,7 @@ function InfoBubble({text}){
   infoBubble.style.transformOrigin = '0% 100%'; // Set the lower left corner as the center of rotation
   infoBubble.style.transform += ' rotate(-45deg)'; // Add rotation to the transform property
   infoBubble.style.zIndex = '1000'; // Ensure it appears above other elements
+  infoBubble.style.whiteSpace = 'nowrap'; // Prevent line breaks
   return infoBubble
 }
 
