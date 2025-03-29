@@ -2,12 +2,36 @@ import './App.css';
 import ratpiLogo from './assets/icons/ratpi-logo.svg';
 import arrow from './assets/icons/arrow.svg';
 import React from 'react';
+
+import {useState, useEffect} from 'react';
+
 //Scripts
 import TracePoints from './assets/scripts/stations';
 import linePoints from './assets/datasets/line_points.json';
 
 function App() {
 
+  const [startStation, setStart] = useState(null);
+  const [endStation, setEnd] = useState(null);
+
+  const handleStationClick = (station) => {
+    console.log('Station clicked:', station);
+    console.log(startStation)
+    console.log(startStation===null);
+    if (startStation === null) {
+      setStart(station); // Set start station
+    } else {
+      setEnd(station); // Set end station
+    }
+  }
+  /*
+  useEffect(() => {
+    document.getElementById('end').value = endStation; // Update input field
+    document.getElementById('start').value = startStation; // Update input field
+  }
+  , [startStation, endStation]); // Log start and end stations when they change
+  */
+ 
   return (
     <div className="App">
       <header className="App-header">
@@ -15,7 +39,7 @@ function App() {
       </header>
       <div id='body'>
         <div id="map-body">
-          <TracePoints stations={linePoints}/>
+          <TracePoints stations={linePoints} handleStationClick={handleStationClick}/>
         </div>
 
         <div id="inputs-body">
@@ -28,5 +52,7 @@ function App() {
     </div>
   );
 }
+
+
 
 export default App;

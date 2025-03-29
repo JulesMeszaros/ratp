@@ -130,3 +130,34 @@ header{
   transform: scale(2);
   transition: transform 0.05s ease-in
 }
+
+/*Infobubbles*/
+.info-bubble-wrapper{
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transform-origin: 0% 100%;
+}
+
+.info-bubble{
+  background-color: #3507FF;
+  color: white;
+  font-weight: bold;
+  padding: 5px 10px 5px 10px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.info-bubble-correspondances{
+  display: flex;
+  flex-direction: row;
+  padding: 3px 0px; 
+  /* background-color: white; */
+}
+
+.correspondance-icon{
+  width: 20px;
+  height: 20px;
+  margin-right: 2px;
+}
+  

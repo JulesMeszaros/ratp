@@ -2,10 +2,23 @@ import React from "react";
 import ReactDOM from "react-dom";
 import station_icon from '../icons/station.svg';
 
+// Dynamically import all PNG images from the ../icons/ratp/lines_indices directory
+const lineIcons = {};
+const importAll = (requireContext) => {
+  requireContext.keys().forEach((key) => {
+    const fileName = key.replace('./', '').replace('.png', '');
+    lineIcons[fileName] = requireContext(key);
+  });
+};
+importAll(require.context('../icons/ratp/lines_indices', false, /\.png$/));
+
+// Dynamically import all PNG images from the ../icons/ratp directory
 
 
 // Component to render trace points (stations) on a map
-function TracePoints({stations}) {
+function TracePoints({stations, handleStationClick}) {
+  //Correspondance entre les noms des images et les noms des lignes dans le JSON
+  
 
   // State variables to store map dimensions and station coordinates
   const [mapWidth, setMapWidth] = React.useState(0);
@@ -72,18 +85,23 @@ function TracePoints({stations}) {
         dot.style.top = `${station.y + mapRect.top}px`;
 
         // Create an info bubble for the station
-        const infoBubble = InfoBubble({text: station.nom_iv});
+        const infoBubble = InfoBubble({text: station.nom_iv, lines: station.indice_lig}); // Create an info bubble
 
         dot.appendChild(infoBubble); // Append the info bubble to the dot
 
         // Show the info bubble on hover
-        dot.addEventListener('mouseenter', () => {
+        icon.addEventListener('mouseenter', () => {
           infoBubble.style.visibility = 'visible';
         });
 
         // Hide the info bubble when not hovering
-        dot.addEventListener('mouseleave', () => {
+        icon.addEventListener('mouseleave', () => {
           infoBubble.style.visibility = 'hidden';
+        });
+
+        //Clickevent
+        icon.addEventListener('click', () => {
+          handleStationClick(station.indice_lig); // Log station name on click
         });
 
         map.appendChild(dot); // Append the dot to the map
@@ -94,29 +112,64 @@ function TracePoints({stations}) {
   return (
     <div id="map-container"> 
       <div id="map">
-
+        
       </div>
     </div>
   );
 }
 
-function InfoBubble({text}){
+function InfoBubble({text, lines}){
+
+  const lineIconsNames = {
+    '1': '1',
+    '2': '2',
+    '3': '3',
+    '3b': '3bis',
+    '4': '4',
+    '5': '5',
+    '6': '6',
+    '7': '7',
+    '7b': '7bis',
+    '8': '8',
+    '9': '9',
+    '10': '10',
+    '11': '11',
+    '12': '12',
+    '13': '13',
+    '14': '14',
+  }
+
+  //Wrapper for the info bubble
+  const infoBubbleWrapper = document.createElement('div')
+  infoBubbleWrapper.classList.add('info-bubble-wrapper'); // Add a class for styling
+  infoBubbleWrapper.style.position = 'absolute';
+
+  infoBubbleWrapper.style.visibility = 'hidden'; // Initially hidden
+  infoBubbleWrapper.style.transform = 'translate(0%, -110%)'; // Position above the dot
+  infoBubbleWrapper.style.transform += 'rotate(-37deg)'; // Add rotation to the transform property
+  infoBubbleWrapper.style.transformOrigin = '0% 100%'; // Set the lower left corner as the center of rotation
+  
+  //Infobubble text
   const infoBubble = document.createElement('div');
   infoBubble.classList.add('info-bubble'); // Add a class for styling
   infoBubble.textContent = text; // Set the station name as the content
-  infoBubble.style.position = 'absolute';
-  infoBubble.style.visibility = 'hidden'; // Initially hidden
-  infoBubble.style.backgroundColor = '#3507FF';
-  infoBubble.style.color = '#FFFFFF';
-  infoBubble.style.fontWeight = 'bold';
-  infoBubble.style.padding = '5px 10px 5px 10px'
-  infoBubble.style.fontSize = '17px';
-  infoBubble.style.transform = 'translate(0%, -110%)'; // Position above the dot
-  infoBubble.style.transformOrigin = '0% 100%'; // Set the lower left corner as the center of rotation
-  infoBubble.style.transform += ' rotate(-37deg)'; // Add rotation to the transform property
-  infoBubble.style.zIndex = '1000'; // Ensure it appears above other elements
-  infoBubble.style.whiteSpace = 'nowrap'; // Prevent line breaks
-  return infoBubble
+  
+  //Correspondances
+  const correspondances = document.createElement('div');
+  correspondances.classList.add('info-bubble-correspondances'); // Add a class for styling
+  
+  //Get the lines of the station
+  lines.forEach(line => {
+    const lineIcon = document.createElement('img');
+    lineIcon.classList.add('correspondance-icon'); // Add a class for styling
+    lineIcon.src = lineIcons["metro_"+lineIconsNames[line]+'_couleur_RVB']; // Dynamically set the source based on the line
+    lineIcon.alt = `icone`; // Set alt text
+    correspondances.appendChild(lineIcon); // Append the line icon to correspondances
+  });
+
+  infoBubbleWrapper.appendChild(infoBubble); 
+  infoBubbleWrapper.appendChild(correspondances);
+  return infoBubbleWrapper
 }
 
 export default TracePoints; // Export the TracePoints component
