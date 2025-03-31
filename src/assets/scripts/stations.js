@@ -112,7 +112,7 @@ function TracePoints({stations, handleStationClick}) {
   return (
     <div id="map-container"> 
       <div id="map">
-        
+
       </div>
     </div>
   );
@@ -145,7 +145,7 @@ function InfoBubble({text, lines}){
   infoBubbleWrapper.style.position = 'absolute';
 
   infoBubbleWrapper.style.visibility = 'hidden'; // Initially hidden
-  infoBubbleWrapper.style.transform = 'translate(0%, -110%)'; // Position above the dot
+  infoBubbleWrapper.style.transform = 'translate(15px, -100%)'; // Position above the dot
   infoBubbleWrapper.style.transform += 'rotate(-37deg)'; // Add rotation to the transform property
   infoBubbleWrapper.style.transformOrigin = '0% 100%'; // Set the lower left corner as the center of rotation
   
